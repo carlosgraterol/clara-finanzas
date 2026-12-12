@@ -1,0 +1,40 @@
+# Publica las páginas legales de Clara (privacidad y términos) en GitHub Pages.
+# Requisitos (una sola vez): Settings → Pages → Source: "GitHub Actions", y la variable de repositorio
+# CONTACT_EMAIL (Settings → Secrets and variables → Actions → Variables) con el correo público de contacto.
+name: Páginas legales
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generar las páginas
+        env:
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || secrets.CONTACT_EMAIL }}
+        run: python scripts/build-legal-site.py _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
