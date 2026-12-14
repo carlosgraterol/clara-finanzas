@@ -15,6 +15,8 @@ if not EMAIL:
 OUT = pathlib.Path(_args[0]) if _args else ROOT / 'site-build'
 OUT.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(ROOT / 'assets' / 'favicon.png', OUT / 'favicon.png')
+# Logo del correo de inicio de sesión (lo referencia la plantilla de Supabase).
+shutil.copyfile(ROOT / 'assets' / 'email-logo.png', OUT / 'email-logo.png')
 UPDATED = {'es': 'Última actualización: 12 de diciembre de 2026', 'en': 'Last updated: December 12, 2026', 'pt': 'Última atualização: 12 de dezembro de 2026'}
 LANG_NAMES = {'es': 'Español', 'en': 'English', 'pt': 'Português'}
 CONTACT = {'es': 'Contacto', 'en': 'Contact', 'pt': 'Contato'}
